@@ -22,10 +22,14 @@ exports.config = {
     // The path of the spec files will be resolved relative from the directory of
     // of the config file unless it's absolute.
     //
-    specs: [
-        // ToDo: define location for spec files here
-        'src/specs/**/*.spec.js'
-    ],
+    specs: ['src/features/**/*.feature'],
+
+   
+    
+    cucumberOpts: {
+        require: ['./src/step-definitions/**/*.js'],
+        timeout: 60000
+    },
     // Patterns to exclude.
     exclude: [
         // 'path/to/excluded/files'
@@ -118,7 +122,7 @@ exports.config = {
     //
     // Make sure you have the wdio adapter package for the specific framework installed
     // before running any tests.
-    framework: 'mocha',
+    framework: 'cucumber',
     
     //
     // The number of times to retry the entire specfile when it fails as a whole
@@ -237,7 +241,7 @@ exports.config = {
      * @param {boolean} result.passed    true if test has passed, otherwise false
      * @param {object}  result.retries   information about spec related retries, e.g. `{ attempts: 0, limit: 0 }`
      */
-    afterTest: async function (test, context, { passed }) {
+    afterStep: async function (test, context, { passed }) {
         if (!passed) {
             const name = test.title.replace(/\W+/g, '_');
             await browser.saveScreenshot(
