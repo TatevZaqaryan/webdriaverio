@@ -1,4 +1,10 @@
-class ProductPage {
+const BasePage = require("./base.page");
+
+class ProductPage extends BasePage{
+
+    constructor() {
+        super('/product/p31');
+    }
 
     get productName() {
         return $('h1.pdp-title');

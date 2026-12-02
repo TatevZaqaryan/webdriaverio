@@ -1,7 +1,10 @@
-class HomePage {
+const BasePage = require("./base.page");
 
-    async open() {
-        await browser.url('/');
+class HomePage extends BasePage{
+
+   
+    constructor() {
+        super('/');
     }
 
     getNavigationLinks(path) {
@@ -23,5 +26,6 @@ class HomePage {
     }
 
 }
+
 
 module.exports = new HomePage();

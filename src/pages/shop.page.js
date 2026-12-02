@@ -1,4 +1,10 @@
-class ShopPage {
+const BasePage = require("./base.page");
+
+class ShopPage extends BasePage {
+
+    constructor() {
+        super('/shop');
+    }
 
     get searchInput() {
         return $('#shop-search');
@@ -16,9 +22,7 @@ class ShopPage {
         return $('a=Fieldwork - Notion Life OS');
     }
 
-    async open() {
-        await browser.url('/shop');
-    }
+    
 
     async searchProduct(productName) {
         await this.searchInput.setValue(productName);
