@@ -1,3 +1,4 @@
+@shop
 Feature: Shop page
 
   Background:
@@ -11,3 +12,6 @@ Feature: Shop page
     When I search for "Daybook"
     Then I should see the Daybook product
     And I should not see the Fieldwork product
+
+
+  

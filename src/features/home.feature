@@ -1,5 +1,5 @@
+@home
 Feature: Home page
-
   Background:
     Given I am on the home page
 
@@ -16,3 +16,6 @@ Feature: Home page
       | /categories |
       | /creators   |
       | /           |
+
+
+        

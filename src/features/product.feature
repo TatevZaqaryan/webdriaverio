@@ -1,3 +1,4 @@
+@product
 Feature: Product page
 
   Background:
