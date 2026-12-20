@@ -1,4 +1,5 @@
 const fs = require('node:fs');
+const isCI = !!process.env.CI;
 
 exports.config = {
     //
@@ -50,17 +51,24 @@ exports.config = {
     // and 30 processes will get spawned. The property handles how many capabilities
     // from the same test should run tests.
     //
-    maxInstances: 10,
-    //
-    // If you have trouble getting all important capabilities together, check out the
-    // Sauce Labs platform configurator - a great tool to configure your capabilities:
-    // https://saucelabs.com/platform/platform-configurator
-    //
+    maxInstances: isCI ? 2 : 10,   // CI runner-ը ընդամենը 2 միջուկ ունի
+
     capabilities: [
-        { browserName: 'chrome' },
-        { browserName: 'firefox' }
+        {
+            browserName: 'chrome',
+            'goog:chromeOptions': {
+                args: isCI
+                    ? ['--headless=new', '--no-sandbox', '--disable-dev-shm-usage', '--window-size=1920,1080']
+                    : []
+            }
+        },
+        {
+            browserName: 'firefox',
+            'moz:firefoxOptions': {
+                args: isCI ? ['-headless', '--width=1920', '--height=1080'] : []
+            }
+        }
     ],
-    
 
     //
     // ===================
@@ -93,7 +101,8 @@ exports.config = {
     // with `/`, the base url gets prepended, not including the path portion of your baseUrl.
     // If your `url` parameter starts without a scheme or `/` (like `some/path`), the base url
     // gets prepended directly.
-    baseUrl: 'https://vellum.amsoft.am/',
+    baseUrl: process.env.BASE_URL || 'https://vellum.amsoft.am/',
+    specFileRetries: isCI ? 1 : 0,   // flaky թեստերի դեպքում 1 կրկնություն
     //
     // Default timeout for all waitFor* commands.
     waitforTimeout: 10000,
