@@ -1,0 +1,37 @@
+name: E2E tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:          # ձեռքով գործարկում կոճակով
+  schedule:
+    - cron: "0 5 * * *"       # ամեն օր 05:00 UTC
+
+jobs:
+  e2e:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24     # lock ֆայլը պահանջում է Node >=22.23.4 կամ >=24.22.1
+          cache: npm
+
+      - run: npm ci
+
+      - name: Run WDIO tests
+        run: npm test
+        env:
+          CI: true
+
+      - name: Upload screenshots
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: failure-screenshots
+          path: screenshots/
+          if-no-files-found: ignore

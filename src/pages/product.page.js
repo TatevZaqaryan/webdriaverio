@@ -26,10 +26,6 @@ class ProductPage extends BasePage{
         return $('//*[normalize-space()="Daybook - Printable Planner Set"]');
     }
 
-    async open() {
-        await browser.url('/product/p31');
-    }
-
     async addToCart() {
         await this.addToCartButton.click();
     }
